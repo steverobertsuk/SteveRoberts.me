@@ -1132,13 +1132,34 @@ textarea {
   text-align: center;
   cursor: pointer;
 }
-.video-embed-play i {
+.video-embed-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-embed-play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.55);
+}
+.video-embed-play > :not(.video-embed-poster) {
+  position: relative;
+  z-index: 1;
+}
+/* Font Awesome replaces the <i> with an <svg>, so style both. */
+.video-embed-play i,
+.video-embed-play svg {
   font-size: 3.5rem;
   color: var(--accent);
   transition: transform 0.2s ease;
 }
 .video-embed-play:hover i,
-.video-embed-play:focus-visible i {
+.video-embed-play:hover svg,
+.video-embed-play:focus-visible i,
+.video-embed-play:focus-visible svg {
   transform: scale(1.1);
 }
 .video-embed-play:focus-visible {
@@ -1156,7 +1177,8 @@ textarea {
   font-size: 0.9rem;
 }
 @media (prefers-reduced-motion: reduce) {
-  .video-embed-play i {
+  .video-embed-play i,
+  .video-embed-play svg {
     transition: none;
   }
 }

@@ -8,11 +8,13 @@ interface Props {
 
 const { id, title } = Astro.props as Props;
 const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
-const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+const posterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg`;
 ---
 
 <figure class="video-embed" data-embed-src={embedUrl} data-embed-title={title}>
   <button class="video-embed-play" type="button">
+    <img class="video-embed-poster" src={posterUrl} alt="" loading="lazy" decoding="async" />
     <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
     <span class="video-embed-label">Play “{title}”</span>
     <span class="video-embed-note">Plays from YouTube, which may set its own cookies.</span>
@@ -25,6 +27,15 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id
 <script>
   for (const figure of document.querySelectorAll<HTMLElement>('.video-embed')) {
     const button = figure.querySelector('button');
+    const poster = figure.querySelector<HTMLImageElement>('.video-embed-poster');
+    poster?.addEventListener(
+      'error',
+      () => {
+        // Not every video has a maxresdefault thumbnail; hqdefault always exists.
+        poster.src = poster.src.replace('maxresdefault', 'hqdefault');
+      },
+      { once: true }
+    );
     button?.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = figure.dataset.embedSrc ?? '';
