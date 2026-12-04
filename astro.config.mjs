@@ -17,10 +17,10 @@ export default defineConfig({
     service: passthroughImageService(),
   },
   server: {
-    port: 8082,
+    port: 7772,
   },
   preview: {
-    port: 8082,
+    port: 7772,
   },
   vite: {
     server: {

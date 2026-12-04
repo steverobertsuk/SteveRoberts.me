@@ -15,11 +15,11 @@ Built with [Astro](https://astro.build/). Dark theme, mobile-first, no JS framew
 
 ```bash
 npm install
-npm run dev         # http://localhost:8082 with live reload
+npm run dev         # http://localhost:7772 with live reload
 npm run watch       # dev server via scripts/watch.mjs (optional background build)
 npm run build       # astro check + build + OG images into dist/client/
 npm run build:local # build + accessible-name audit
-npm run preview     # preview the production build on :8082
+npm run preview     # preview the production build on :7772
 ```
 
 ## OG images
