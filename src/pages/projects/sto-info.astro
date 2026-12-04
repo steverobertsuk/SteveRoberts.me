@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
+import YouTube from '../../components/YouTube.astro';
 ---
 
 <PageLayout
@@ -63,6 +64,17 @@ import PageLayout from '../../layouts/PageLayout.astro';
   That includes work around CI/CD, automated testing, monitoring, audit logging, data
   retention, deployment safety, protected branch workflows, and long-term governance.
 </p>
+
+<h2>
+  <i class="fa-solid fa-video" aria-hidden="true"></i>
+  <span>How it is built</span></h2>
+<p>
+  This two-minute video walks through the engineering behind STO Info 1.5: TypeScript end to
+  end, every upload quarantined and virus-scanned by its own ClamAV microservice, 100% test
+  coverage with Stryker mutation testing, zero SonarCloud issues, and a release pipeline that
+  lints, tests, scans and checks every change before it is versioned, tagged and deployed.
+</p>
+<YouTube id="A5QW71cmnnM" title="Engineering STO Info 1.5" />
 
 <h2>
   <i class="fa-solid fa-route" aria-hidden="true"></i>
