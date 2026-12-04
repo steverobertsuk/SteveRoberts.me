@@ -1,0 +1,40 @@
+---
+interface Props {
+  /** The 11-character YouTube video ID. */
+  id: string;
+  /** Accessible name for the player, usually the video's title. */
+  title: string;
+}
+
+const { id, title } = Astro.props as Props;
+const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+---
+
+<figure class="video-embed" data-embed-src={embedUrl} data-embed-title={title}>
+  <button class="video-embed-play" type="button">
+    <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+    <span class="video-embed-label">Play “{title}”</span>
+    <span class="video-embed-note">Plays from YouTube, which may set its own cookies.</span>
+  </button>
+</figure>
+<p class="video-embed-link">
+  <a href={watchUrl}>Watch on YouTube</a>
+</p>
+
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('.video-embed')) {
+    const button = figure.querySelector('button');
+    button?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = figure.dataset.embedSrc ?? '';
+      iframe.title = figure.dataset.embedTitle ?? '';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+</script>
