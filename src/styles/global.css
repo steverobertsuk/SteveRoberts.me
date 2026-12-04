@@ -384,14 +384,32 @@ blockquote {
   margin: 0;
 }
 
+/* Font Awesome replaces the <i> with an <svg>, so style both. */
 .section__head h2 i,
 .prose h2 i,
 .timeline h3 i,
 .contact-item__label i,
 .site-nav a i,
 .site-footer__links a i,
-.btn i {
+.btn i,
+.section__head h2 svg,
+.prose h2 svg,
+.timeline h3 svg,
+.contact-item__label svg,
+.site-nav a svg,
+.site-footer__links a svg,
+.btn svg {
   margin-right: 0.35rem;
+}
+
+.section__head h2 i,
+.prose h2 i,
+.timeline h3 i,
+.section__head h2 svg,
+.prose h2 svg,
+.timeline h3 svg {
+  margin-right: 0.5rem;
+  color: var(--accent);
 }
 
 .contact-item__label {
